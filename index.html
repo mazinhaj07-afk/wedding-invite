@@ -293,8 +293,8 @@
   <!-- Floating Golden & Lavender Petals Canvas -->
   <canvas id="petals-canvas"></canvas>
 
-  <!-- HTML5 Audio Element -->
-  <audio id="weddingMusic" loop preload="auto" crossorigin="anonymous">
+  <!-- HTML5 Audio Element (Updated Player) -->
+  <audio id="weddingMusic" loop preload="metadata" playsinline>
     <source src="https://res.cloudinary.com/bgdywgwl/video/upload/v1798234684/_اكسبلور__fyp__اغاني__لايك__حسين_الجسمي_MP3.mp3" type="audio/mpeg" />
   </audio>
 
@@ -630,6 +630,7 @@
       const iconOff = document.getElementById('icon-music-off');
       const iconOn = document.getElementById('icon-music-on');
       const toast = document.getElementById('toast');
+      const audioSrc = 'https://res.cloudinary.com/bgdywgwl/video/upload/v1798234684/_اكسبلور__fyp__اغاني__لايك__حسين_الجسمي_MP3.mp3';
 
       function showToast(msg) {
         toast.textContent = msg;
@@ -643,35 +644,47 @@
         iconOn.classList.toggle('hidden', !playing);
       }
 
+      async function playWeddingMusic(notifyOnFail = false) {
+        if (!audio) return false;
+        if (!audio.currentSrc) {
+          audio.src = audioSrc;
+        }
+        try {
+          audio.volume = 0.85;
+          await audio.play();
+          syncMusicUI(true);
+          return true;
+        } catch (_) {
+          syncMusicUI(false);
+          if (notifyOnFail) {
+            showToast('اضغط على زر الموسيقى في الأعلى للتشغيل');
+          }
+          return false;
+        }
+      }
+
       async function toggleMusic() {
         if (!audio) return;
-        try {
-          if (audio.paused) {
-            await audio.play();
-            syncMusicUI(true);
-          } else {
-            audio.pause();
-            syncMusicUI(false);
-          }
-        } catch (_) {
-          showToast('تعذّر تشغيل الموسيقى تلقائياً');
+        if (audio.paused) {
+          await playWeddingMusic(true);
+        } else {
+          audio.pause();
+          syncMusicUI(false);
         }
       }
 
       openBtn.addEventListener('click', async () => {
         coverScreen.classList.add('is-open');
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-        if (audio) {
-          try {
-            await audio.play();
-            syncMusicUI(true);
-          } catch (_) {
-            syncMusicUI(false);
-          }
-        }
+        await playWeddingMusic(false);
       });
 
       musicToggle.addEventListener('click', toggleMusic);
+
+      audio.addEventListener('error', () => {
+        syncMusicUI(false);
+        showToast('تعذّر تحميل المقطع الصوتي من الرابط');
+      });
 
       // Scroll Reveal Observer
       const observer = new IntersectionObserver(
@@ -690,7 +703,7 @@
       // Countdown to next Jan 12 (20:00)
       function getNextWeddingDate() {
         const now = new Date();
-        let year = now.getFullYear();
+        const year = now.getFullYear();
         let target = new Date(year, 0, 12, 20, 0, 0);
         if (target <= now) {
           target = new Date(year + 1, 0, 12, 20, 0, 0);
