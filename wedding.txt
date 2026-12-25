@@ -1,0 +1,913 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف | محمد بهاء الدين & نهاد محمد عبدالكريم</title>
+
+  <!-- Google Fonts for Luxury Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lavender: {
+              50: '#FAF8FD',
+              100: '#F3EFFA',
+              200: '#EBE4F7',
+              300: '#DCD0F0',
+              400: '#BFA9E2',
+              500: '#9A7AC9',
+              700: '#5D4483',
+            },
+            gold: {
+              100: '#FBF5E4',
+              200: '#F2E2B6',
+              300: '#DFC278',
+              400: '#C8A24A',
+              500: '#A98330',
+              600: '#8A6721',
+            },
+            blush: {
+              100: '#FAF0F3',
+              200: '#F0D5DD',
+              300: '#DDAAB9',
+              400: '#C8859A',
+            },
+            ink: {
+              900: '#1A1621',
+              800: '#2A2334',
+              700: '#423850',
+              600: '#5C506B',
+            }
+          },
+          fontFamily: {
+            amiri: ['"Amiri"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            tajawal: ['"Tajawal"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base styling & smooth luxury background */
+    :root {
+      --lav-bg: #F3EFFA;
+      --lav-soft: #EBE4F7;
+      --gold-primary: #C8A24A;
+      --gold-light: #DFC278;
+      --gold-dark: #9D7A2E;
+      --ink-black: #1A1621;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--ink-black);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(243, 239, 250, 0) 42%),
+        radial-gradient(circle at 85% 25%, rgba(240, 213, 221, 0.45) 0%, rgba(243, 239, 250, 0) 45%),
+        radial-gradient(circle at 50% 80%, rgba(223, 194, 120, 0.20) 0%, rgba(235, 228, 247, 0) 55%),
+        linear-gradient(160deg, #F7F4FC 0%, #EFE8FA 48%, #F3EFFA 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gold shimmer text utility */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #8F6D22 0%, #C8A24A 35%, #E7CE8A 55%, #A98330 80%, #8A6721 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Luxury golden button */
+    .btn-gold {
+      background: linear-gradient(135deg, #C8A24A 0%, #DFC278 45%, #B88F38 100%);
+      color: #1A1621;
+      box-shadow: 0 10px 25px -8px rgba(169, 131, 48, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -8px rgba(169, 131, 48, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      filter: brightness(1.03);
+    }
+    .btn-gold:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Secondary luxury lavender/outlined button */
+    .btn-royal-outline {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(200, 162, 74, 0.55);
+      color: #1A1621;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px -10px rgba(93, 68, 131, 0.22);
+      transition: all 0.3s ease;
+    }
+    .btn-royal-outline:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(200, 162, 74, 0.9);
+      transform: translateY(-2px);
+    }
+    .btn-royal-outline:active {
+      transform: scale(0.98);
+    }
+
+    /* Opening Royal Cover Screen */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(235, 228, 247, 0.88) 45%, rgba(224, 212, 244, 0.98) 100%);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s ease;
+    }
+
+    #cover-screen.is-open {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Wax seal button animation */
+    .wax-seal {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #F1DC9E 0%, #C8A24A 48%, #987324 100%);
+      box-shadow:
+        0 12px 32px rgba(138, 103, 33, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 10px rgba(90, 65, 16, 0.5);
+      border: 2px solid rgba(255, 246, 219, 0.8);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 248, 224, 0.78);
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 18px 40px rgba(138, 103, 33, 0.55),
+        inset 0 2px 8px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 10px rgba(90, 65, 16, 0.45);
+    }
+
+    .wax-seal:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 12px 32px rgba(138, 103, 33, 0.42),
+          0 0 0 0 rgba(200, 162, 74, 0.45),
+          inset 0 2px 6px rgba(255, 255, 255, 0.65),
+          inset 0 -4px 10px rgba(90, 65, 16, 0.5);
+      }
+      50% {
+        box-shadow:
+          0 14px 36px rgba(138, 103, 33, 0.52),
+          0 0 0 18px rgba(200, 162, 74, 0),
+          inset 0 2px 6px rgba(255, 255, 255, 0.65),
+          inset 0 -4px 10px rgba(90, 65, 16, 0.5);
+      }
+    }
+
+    /* Ornate invitation card container */
+    .royal-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(246, 242, 252, 0.86) 50%, rgba(250, 245, 252, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(200, 162, 74, 0.55);
+      box-shadow:
+        0 28px 65px -20px rgba(72, 50, 105, 0.22),
+        0 0 0 6px rgba(243, 239, 250, 0.72),
+        0 0 0 7px rgba(200, 162, 74, 0.35),
+        inset 0 0 50px rgba(235, 228, 247, 0.45);
+    }
+
+    .inner-gold-border {
+      position: relative;
+      border: 1px solid rgba(200, 162, 74, 0.42);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.48s; }
+
+    /* Soft ambient light orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, -25px) scale(1.08); }
+    }
+
+    /* Floating canvas petals */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Gentle float for floral SVGs */
+    .gentle-sway {
+      animation: sway 6s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      opacity: 0;
+      z-index: 200;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      pointer-events: none;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-200 selection:text-ink-900">
+
+  <!-- Ambient Soft Lighting Orbs -->
+  <div class="ambient-orb w-72 h-72 bg-blush-200/45 -top-12 -right-12"></div>
+  <div class="ambient-orb w-80 h-80 bg-gold-200/35 bottom-10 -left-16" style="animation-delay: -4s;"></div>
+  <div class="ambient-orb w-64 h-64 bg-lavender-300/45 top-1/2 right-1/3" style="animation-delay: -8s;"></div>
+
+  <!-- Floating Golden & Lavender Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- HTML5 Audio Element: Wedding Song (Odkhuli Omri) -->
+  <audio id="weddingMusic" loop preload="auto" crossorigin="anonymous">
+    <source src="https://res.cloudinary.com/bgdywgwl/video/upload/v1798234684/_اكسبلور__fyp__اغاني__لايك__حسين_الجسمي_MP3.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Ambient Music Toggle Button -->
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="تشغيل أو إيقاف الموسيقى"
+    class="fixed top-4 left-4 z-40 w-11 h-11 rounded-full bg-white/80 backdrop-blur-md border border-gold-300/70 shadow-lg flex items-center justify-center text-gold-600 hover:bg-white hover:scale-105 active:scale-95 transition-all"
+  >
+    <!-- Music Off Icon -->
+    <svg id="icon-music-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM3 3l18 18" />
+    </svg>
+    <!-- Music On Icon -->
+    <svg id="icon-music-on" class="w-5 h-5 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+    </svg>
+  </button>
+
+  <!-- ==========================================
+       OPENING COVER / ROYAL ENVELOPE SCREEN
+       ========================================== -->
+  <div id="cover-screen" role="dialog" aria-modal="true" aria-label="غلاف دعوة الزفاف">
+    <div class="relative w-[92%] max-w-md mx-auto p-6 sm:p-10 rounded-3xl royal-card text-center">
+      <!-- Subtle Corner Flourishes on Cover -->
+      <svg class="absolute top-3 right-3 w-12 h-12 text-gold-400/75" viewBox="0 0 64 64" fill="none">
+        <path d="M58 6H34C22 6 18 14 18 22M58 6V30C58 42 50 46 42 46M58 6C42 18 32 28 22 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="58" cy="6" r="2.5" fill="currentColor"/>
+        <path d="M40 14C36 14 34 10 34 6C38 6 42 10 40 14Z" fill="#DDAAB9" fill-opacity="0.65"/>
+        <path d="M50 24C50 28 54 30 58 30C58 26 54 22 50 24Z" fill="#BFA9E2" fill-opacity="0.65"/>
+      </svg>
+      <svg class="absolute top-3 left-3 w-12 h-12 text-gold-400/75 -scale-x-100" viewBox="0 0 64 64" fill="none">
+        <path d="M58 6H34C22 6 18 14 18 22M58 6V30C58 42 50 46 42 46M58 6C42 18 32 28 22 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="58" cy="6" r="2.5" fill="currentColor"/>
+        <path d="M40 14C36 14 34 10 34 6C38 6 42 10 40 14Z" fill="#DDAAB9" fill-opacity="0.65"/>
+        <path d="M50 24C50 28 54 30 58 30C58 26 54 22 50 24Z" fill="#BFA9E2" fill-opacity="0.65"/>
+      </svg>
+      <svg class="absolute bottom-3 right-3 w-12 h-12 text-gold-400/75 -scale-y-100" viewBox="0 0 64 64" fill="none">
+        <path d="M58 6H34C22 6 18 14 18 22M58 6V30C58 42 50 46 42 46M58 6C42 18 32 28 22 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="58" cy="6" r="2.5" fill="currentColor"/>
+        <path d="M40 14C36 14 34 10 34 6C38 6 42 10 40 14Z" fill="#BFA9E2" fill-opacity="0.65"/>
+      </svg>
+      <svg class="absolute bottom-3 left-3 w-12 h-12 text-gold-400/75 scale-x-[-1] scale-y-[-1]" viewBox="0 0 64 64" fill="none">
+        <path d="M58 6H34C22 6 18 14 18 22M58 6V30C58 42 50 46 42 46M58 6C42 18 32 28 22 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="58" cy="6" r="2.5" fill="currentColor"/>
+        <path d="M40 14C36 14 34 10 34 6C38 6 42 10 40 14Z" fill="#DDAAB9" fill-opacity="0.65"/>
+      </svg>
+
+      <div class="inner-gold-border rounded-2xl px-5 py-10 sm:py-12">
+        <p class="font-amiri text-gold-600 text-base sm:text-lg tracking-wide mb-3">
+          دعوة زفاف خاصة
+        </p>
+
+        <!-- Ornamental Line -->
+        <div class="flex items-center justify-center gap-3 my-4">
+          <span class="h-px w-12 bg-gradient-to-l from-gold-400 to-transparent"></span>
+          <span class="w-2 h-2 rotate-45 bg-gold-400/80"></span>
+          <span class="h-px w-12 bg-gradient-to-r from-gold-400 to-transparent"></span>
+        </div>
+
+        <!-- Couple Monogram / Names -->
+        <h1 class="font-ruqaa text-4xl sm:text-5xl text-ink-900 leading-relaxed mb-2">
+          محمد <span class="gold-gradient-text font-amiri text-3xl sm:text-4xl mx-1">&amp;</span> نهاد
+        </h1>
+
+        <p class="font-amiri text-ink-700 text-lg sm:text-xl mb-8">
+          الاثنين • 12 يناير • جدة
+        </p>
+
+        <!-- Wax Seal Interactive Open Button -->
+        <div class="flex flex-col items-center gap-4">
+          <button
+            id="open-invitation-btn"
+            type="button"
+            class="wax-seal flex flex-col items-center justify-center text-ink-900 focus:outline-none"
+          >
+            <span class="font-ruqaa text-xl font-bold leading-tight drop-shadow-sm">افتح</span>
+            <span class="font-amiri text-sm font-semibold -mt-0.5">الدعوة</span>
+          </button>
+          <p class="text-xs text-ink-600 font-tajawal">
+            اضغط على الختم الذهبي لفتح الدعوة
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN INVITATION CONTENT
+       ========================================== -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-5 py-6 sm:py-10">
+
+    <!-- Ornate Main Wedding Card -->
+    <article class="royal-card rounded-[2rem] p-2.5 sm:p-4 overflow-hidden">
+
+      <!-- Soft Dreamy Artistic Background Silhouette (Bride & Groom Seen From Behind) -->
+      <div class="pointer-events-none select-none absolute inset-0 flex items-end justify-center overflow-hidden opacity-[0.14] z-0">
+        <svg viewBox="0 0 600 760" class="w-full max-w-[520px] h-auto mb-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="haloGlow" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#DFC278" stop-opacity="0.85"/>
+              <stop offset="55%" stop-color="#BFA9E2" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#F3EFFA" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="groomSuit" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2D233B"/>
+              <stop offset="100%" stop-color="#5D4483"/>
+            </linearGradient>
+            <linearGradient id="brideGown" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#E5DAF6"/>
+              <stop offset="100%" stop-color="#C8A24A" stop-opacity="0.45"/>
+            </linearGradient>
+            <linearGradient id="veilFlow" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#F0D5DD" stop-opacity="0.25"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Romantic Ambient Arch Halo -->
+          <circle cx="300" cy="270" r="210" fill="url(#haloGlow)"/>
+          <path d="M125 690V300C125 190 203 105 300 105C397 105 475 190 475 300V690" stroke="#C8A24A" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"/>
+
+          <!-- Groom Seen From Behind (Left side of couple) -->
+          <g transform="translate(18, 10)">
+            <!-- Hair/Head -->
+            <ellipse cx="222" cy="240" rx="26" ry="30" fill="#2A2036"/>
+            <path d="M198 232C200 212 244 210 246 232" fill="#1F172A"/>
+            <!-- Neck -->
+            <rect x="213" y="264" width="18" height="22" rx="6" fill="#3D314C"/>
+            <!-- Suit Shoulders & Back -->
+            <path d="M168 320C170 292 195 280 222 280C249 280 274 292 278 322L284 480C284 495 270 502 260 502H178C168 502 162 492 162 478L168 320Z" fill="url(#groomSuit)"/>
+            <!-- Tailored Jacket Seam Lines -->
+            <path d="M222 285V490" stroke="#DFC278" stroke-width="1.2" opacity="0.5"/>
+            <path d="M190 295C198 345 198 415 190 488" stroke="#FFFFFF" stroke-width="0.9" opacity="0.2"/>
+            <path d="M254 295C246 345 246 415 254 488" stroke="#FFFFFF" stroke-width="0.9" opacity="0.2"/>
+            <!-- Trousers -->
+            <path d="M178 498H220L215 695H180L178 498Z" fill="#2A2036"/>
+            <path d="M224 498H264L260 695H226L224 498Z" fill="#241B30"/>
+            <!-- Right Arm gently around bride -->
+            <path d="M268 308C288 340 315 390 335 422C340 430 330 442 320 434C302 418 280 385 266 365" fill="url(#groomSuit)"/>
+          </g>
+
+          <!-- Bride Seen From Behind (Right side of couple) -->
+          <g transform="translate(8, 12)">
+            <!-- Hair Updo -->
+            <ellipse cx="362" cy="252" rx="24" ry="28" fill="#2E2235"/>
+            <circle cx="362" cy="242" r="14" fill="#231929"/>
+            <!-- Golden Hairpin Accent -->
+            <path d="M350 238C358 232 368 232 374 239" stroke="#C8A24A" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Slender Back & Gown Bodice -->
+            <path d="M332 310C336 286 350 278 362 278C374 278 388 286 392 310L388 408C388 416 336 416 336 408L332 310Z" fill="url(#brideGown)" stroke="#C8A24A" stroke-width="1" stroke-opacity="0.5"/>
+            <!-- Flowing Royal Wedding Dress Train -->
+            <path d="M336 405C298 465 256 590 220 705C298 718 426 718 518 705C470 595 424 468 388 405Z" fill="url(#brideGown)" stroke="#C8A24A" stroke-width="1.2" stroke-opacity="0.45"/>
+            <!-- Dress Folds -->
+            <path d="M350 412C332 505 310 605 292 708" stroke="#BFA9E2" stroke-width="1.4" opacity="0.5"/>
+            <path d="M366 412C374 510 386 608 400 710" stroke="#BFA9E2" stroke-width="1.4" opacity="0.5"/>
+            <path d="M380 412C412 505 445 605 470 706" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+            <!-- Sheer Bridal Veil Flowing Gracefully -->
+            <path d="M350 246C318 320 275 430 245 555C325 575 425 575 485 550C445 425 408 318 375 246Z" fill="url(#veilFlow)"/>
+            <!-- Tiny Floral Bouquet hint on the side -->
+            <circle cx="404" cy="408" r="10" fill="#DDAAB9" opacity="0.7"/>
+            <circle cx="414" cy="414" r="8" fill="#BFA9E2" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inner Ornate Double-Border Frame -->
+      <div class="relative z-10 inner-gold-border rounded-[1.5rem] px-5 sm:px-10 py-10 sm:py-14 text-center">
+
+        <!-- 4 Exquisite Floral & Arabesque Corner SVG Ornaments -->
+        <!-- Top Right -->
+        <svg class="absolute top-2.5 right-2.5 w-16 h-16 sm:w-20 sm:h-20 gentle-sway" viewBox="0 0 100 100" fill="none">
+          <path d="M92 8H42C24 8 18 18 18 34M92 8V58C92 76 82 82 66 82" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M84 16H48C34 16 28 24 28 36M84 16V52C84 66 76 72 64 72" stroke="#DFC278" stroke-width="1" stroke-linecap="round"/>
+          <!-- Blush & Lavender Floral Petals -->
+          <path d="M68 18C62 12 64 4 72 6C74 12 72 18 68 18Z" fill="#DDAAB9" fill-opacity="0.75"/>
+          <path d="M82 32C88 38 96 36 94 28C88 26 82 28 82 32Z" fill="#BFA9E2" fill-opacity="0.75"/>
+          <circle cx="92" cy="8" r="3.5" fill="#C8A24A"/>
+          <circle cx="76" cy="24" r="2.2" fill="#DFC278"/>
+        </svg>
+        <!-- Top Left -->
+        <svg class="absolute top-2.5 left-2.5 w-16 h-16 sm:w-20 sm:h-20 -scale-x-100 gentle-sway" viewBox="0 0 100 100" fill="none">
+          <path d="M92 8H42C24 8 18 18 18 34M92 8V58C92 76 82 82 66 82" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M84 16H48C34 16 28 24 28 36M84 16V52C84 66 76 72 64 72" stroke="#DFC278" stroke-width="1" stroke-linecap="round"/>
+          <path d="M68 18C62 12 64 4 72 6C74 12 72 18 68 18Z" fill="#BFA9E2" fill-opacity="0.75"/>
+          <path d="M82 32C88 38 96 36 94 28C88 26 82 28 82 32Z" fill="#DDAAB9" fill-opacity="0.75"/>
+          <circle cx="92" cy="8" r="3.5" fill="#C8A24A"/>
+          <circle cx="76" cy="24" r="2.2" fill="#DFC278"/>
+        </svg>
+        <!-- Bottom Right -->
+        <svg class="absolute bottom-2.5 right-2.5 w-16 h-16 sm:w-20 sm:h-20 -scale-y-100 gentle-sway" viewBox="0 0 100 100" fill="none">
+          <path d="M92 8H42C24 8 18 18 18 34M92 8V58C92 76 82 82 66 82" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M84 16H48C34 16 28 24 28 36M84 16V52C84 66 76 72 64 72" stroke="#DFC278" stroke-width="1" stroke-linecap="round"/>
+          <path d="M68 18C62 12 64 4 72 6C74 12 72 18 68 18Z" fill="#BFA9E2" fill-opacity="0.75"/>
+          <path d="M82 32C88 38 96 36 94 28C88 26 82 28 82 32Z" fill="#DDAAB9" fill-opacity="0.75"/>
+          <circle cx="92" cy="8" r="3.5" fill="#C8A24A"/>
+        </svg>
+        <!-- Bottom Left -->
+        <svg class="absolute bottom-2.5 left-2.5 w-16 h-16 sm:w-20 sm:h-20 scale-x-[-1] scale-y-[-1] gentle-sway" viewBox="0 0 100 100" fill="none">
+          <path d="M92 8H42C24 8 18 18 18 34M92 8V58C92 76 82 82 66 82" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M84 16H48C34 16 28 24 28 36M84 16V52C84 66 76 72 64 72" stroke="#DFC278" stroke-width="1" stroke-linecap="round"/>
+          <path d="M68 18C62 12 64 4 72 6C74 12 72 18 68 18Z" fill="#DDAAB9" fill-opacity="0.75"/>
+          <path d="M82 32C88 38 96 36 94 28C88 26 82 28 82 32Z" fill="#BFA9E2" fill-opacity="0.75"/>
+          <circle cx="92" cy="8" r="3.5" fill="#C8A24A"/>
+        </svg>
+
+        <!-- HEADER: Basmala -->
+        <header class="reveal mb-6 sm:mb-8">
+          <div class="inline-flex items-center justify-center mb-4">
+            <svg class="w-40 sm:w-52 h-8 text-gold-400" viewBox="0 0 220 32" fill="none">
+              <path d="M10 16H85M135 16H210" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+              <path d="M110 4L118 16L110 28L102 16L110 4Z" stroke="currentColor" stroke-width="1.2" fill="#DFC278" fill-opacity="0.35"/>
+              <circle cx="93" cy="16" r="2.2" fill="#DDAAB9"/>
+              <circle cx="127" cy="16" r="2.2" fill="#BFA9E2"/>
+            </svg>
+          </div>
+          <p class="font-ruqaa text-2xl sm:text-3xl text-ink-900 tracking-wide">
+            بسم الله الرحمن الرحيم
+          </p>
+        </header>
+
+        <!-- INTRODUCTORY ROMANTIC TEXT -->
+        <section class="reveal reveal-delay-1 max-w-md mx-auto mb-8 sm:mb-10">
+          <p class="font-amiri text-xl sm:text-2xl text-ink-800 leading-[1.9]">
+            بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر، والاحتفال بزفاف
+          </p>
+        </section>
+
+        <!-- COUPLE NAMES -->
+        <section class="reveal reveal-delay-2 my-6 sm:my-10">
+          <h2 class="font-ruqaa text-4xl sm:text-5xl text-ink-900 leading-[1.45] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+            محمد بهاء الدين
+          </h2>
+
+          <div class="flex items-center justify-center gap-4 my-4 sm:my-5">
+            <span class="h-px w-14 sm:w-20 bg-gradient-to-l from-gold-400/80 to-transparent"></span>
+            <span class="font-amiri text-4xl sm:text-5xl gold-gradient-text font-bold leading-none">&amp;</span>
+            <span class="h-px w-14 sm:w-20 bg-gradient-to-r from-gold-400/80 to-transparent"></span>
+          </div>
+
+          <h2 class="font-ruqaa text-4xl sm:text-5xl text-ink-900 leading-[1.45] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+            نهاد محمد عبدالكريم
+          </h2>
+        </section>
+
+        <!-- WEDDING DATE & VENUE SENTENCE -->
+        <section class="reveal reveal-delay-3 max-w-md mx-auto mt-8 sm:mt-10 mb-8">
+          <p class="font-amiri text-xl sm:text-2xl text-ink-800 leading-[1.95]">
+            وذلك يوم <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">الاثنين الموافق 12 يناير</span>،
+            في <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">قبة الأفراح بمدينة جدة</span>.
+          </p>
+        </section>
+
+        <!-- Ornamental Divider -->
+        <div class="reveal reveal-delay-3 flex items-center justify-center gap-3 my-8">
+          <span class="h-px w-16 bg-gradient-to-l from-gold-400/70 to-transparent"></span>
+          <svg class="w-6 h-6 text-gold-500" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill-opacity="0.75"/>
+          </svg>
+          <span class="h-px w-16 bg-gradient-to-r from-gold-400/70 to-transparent"></span>
+        </div>
+
+        <!-- LIVE COUNTDOWN TIMER -->
+        <section class="reveal reveal-delay-3 mb-10" aria-label="العد التنازلي ليوم الزفاف">
+          <p class="font-amiri text-lg sm:text-xl text-gold-600 mb-4 font-bold">
+            العد التنازلي لليلة العمر
+          </p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+            <div class="bg-white/75 backdrop-blur-sm border border-gold-300/70 rounded-2xl py-3 px-2 shadow-sm">
+              <div id="cd-days" class="font-amiri text-2xl sm:text-3xl font-bold text-ink-900 leading-none mb-1">00</div>
+              <div class="text-[11px] sm:text-xs text-ink-600 font-medium">يوم</div>
+            </div>
+            <div class="bg-white/75 backdrop-blur-sm border border-gold-300/70 rounded-2xl py-3 px-2 shadow-sm">
+              <div id="cd-hours" class="font-amiri text-2xl sm:text-3xl font-bold text-ink-900 leading-none mb-1">00</div>
+              <div class="text-[11px] sm:text-xs text-ink-600 font-medium">ساعة</div>
+            </div>
+            <div class="bg-white/75 backdrop-blur-sm border border-gold-300/70 rounded-2xl py-3 px-2 shadow-sm">
+              <div id="cd-minutes" class="font-amiri text-2xl sm:text-3xl font-bold text-ink-900 leading-none mb-1">00</div>
+              <div class="text-[11px] sm:text-xs text-ink-600 font-medium">دقيقة</div>
+            </div>
+            <div class="bg-white/75 backdrop-blur-sm border border-gold-300/70 rounded-2xl py-3 px-2 shadow-sm">
+              <div id="cd-seconds" class="font-amiri text-2xl sm:text-3xl font-bold text-ink-900 leading-none mb-1">00</div>
+              <div class="text-[11px] sm:text-xs text-ink-600 font-medium">ثانية</div>
+            </div>
+          </div>
+          <p id="countdown-message" class="hidden font-amiri text-xl text-gold-600 mt-3 font-bold">
+            بارك الله لهما وبارك عليهما وجمع بينهما في خير
+          </p>
+        </section>
+
+        <!-- EVENT DETAILS CARD -->
+        <section class="reveal reveal-delay-4 bg-white/70 backdrop-blur-sm border border-gold-300/60 rounded-3xl p-5 sm:p-7 max-w-md mx-auto shadow-sm mb-8">
+          <div class="space-y-4">
+            <!-- Date Row -->
+            <div class="flex items-center justify-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-lavender-200/80 border border-gold-300/60 flex items-center justify-center text-gold-600 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div class="text-right">
+                <p class="text-xs text-ink-600">التاريخ</p>
+                <p class="font-amiri text-lg font-bold text-ink-900">يوم الاثنين • 12 يناير</p>
+              </div>
+            </div>
+
+            <div class="h-px w-3/4 mx-auto bg-gradient-to-r from-transparent via-gold-300/50 to-transparent"></div>
+
+            <!-- Venue Row -->
+            <div class="flex items-center justify-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-blush-100 border border-gold-300/60 flex items-center justify-center text-gold-600 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </span>
+              <div class="text-right">
+                <p class="text-xs text-ink-600">مكان الحفل</p>
+                <p class="font-amiri text-lg font-bold text-ink-900">قبة الأفراح – جدة</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Action: Google Maps Button -->
+          <div class="mt-6">
+            <a
+              href="https://maps.app.goo.gl/2VVqN9Ybk5PDEkGk6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold w-full inline-flex items-center justify-center gap-2.5 rounded-2xl py-3.5 px-5 font-tajawal font-bold text-sm sm:text-base"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <circle cx="12" cy="11" r="2.5"/>
+              </svg>
+              موقع القاعة على خرائط جوجل
+            </a>
+          </div>
+
+          <!-- Secondary Actions: Calendar & Share -->
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <button
+              id="add-calendar-btn"
+              type="button"
+              class="btn-royal-outline inline-flex items-center justify-center gap-1.5 rounded-2xl py-3 px-3 text-xs sm:text-sm font-medium"
+            >
+              <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>إضافة للتقويم</span>
+            </button>
+
+            <button
+              id="copy-link-btn"
+              type="button"
+              class="btn-royal-outline inline-flex items-center justify-center gap-1.5 rounded-2xl py-3 px-3 text-xs sm:text-sm font-medium"
+            >
+              <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>نسخ الرابط</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CLOSING MESSAGE -->
+        <section class="reveal reveal-delay-4 max-w-md mx-auto mb-8">
+          <p class="font-amiri text-xl sm:text-2xl text-ink-900 leading-[1.95]">
+            حضوركم يزيد فرحتنا اكتمالاً، ومشاركتكم تصنع أجمل الذكريات.
+          </p>
+        </section>
+
+        <!-- WHATSAPP SHARE BUTTON -->
+        <section class="reveal reveal-delay-4 max-w-md mx-auto">
+          <button
+            id="whatsapp-share-btn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl py-3.5 px-5 bg-[#1F8A4C] hover:bg-[#19743F] text-white font-tajawal font-bold text-sm sm:text-base shadow-lg shadow-[#1F8A4C]/25 transition-all active:scale-[0.98]"
+          >
+            <!-- WhatsApp Icon -->
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 005.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            مشاركة الدعوة عبر واتساب
+          </button>
+        </section>
+
+        <!-- Footer Signoff -->
+        <footer class="mt-10 pt-6 border-t border-gold-300/35">
+          <p class="font-ruqaa text-2xl gold-gradient-text">
+            محمد &amp; نهاد
+          </p>
+          <p class="text-xs text-ink-600 mt-1">
+            مع أرق التحيات وأطيب الأمنيات
+          </p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="bg-ink-900 text-gold-100 border border-gold-400/60 px-5 py-2.5 rounded-full shadow-xl text-sm font-tajawal flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-text">تم نسخ رابط الدعوة بنجاح</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------
+       * 1. Toast Notification Helper
+       * --------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      const toastTextEl = document.getElementById('toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      /* ---------------------------------------------------
+       * 2. Cover Screen Open & Entrance Reveal
+       * --------------------------------------------------- */
+      const coverScreen = document.getElementById('cover-screen');
+      const openBtn = document.getElementById('open-invitation-btn');
+      const revealItems = document.querySelectorAll('.reveal');
+
+      function triggerReveals() {
+        revealItems.forEach((el) => el.classList.add('visible'));
+      }
+
+      // Intersection Observer for subtle scroll reveals
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      openBtn.addEventListener('click', () => {
+        coverScreen.classList.add('is-open');
+        // Play the wedding song smoothly on first user interaction
+        startMusicOnOpen();
+        setTimeout(() => {
+          revealItems.forEach((el) => observer.observe(el));
+          triggerReveals();
+        }, 350);
+      });
+
+      /* ---------------------------------------------------
+       * 7. HTML5 Audio Background Song ("ادخلي عمري")
+       *    Starts smoothly on opening the wax seal & toggles via floating button
+       * --------------------------------------------------- */
+      const weddingMusic = document.getElementById('weddingMusic');
+      const musicToggle = document.getElementById('music-toggle');
+      const iconOff = document.getElementById('icon-music-off');
+      const iconOn = document.getElementById('icon-music-on');
+      let isPlaying = false;
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          iconOff.classList.add('hidden');
+          iconOn.classList.remove('hidden');
+        } else {
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+        }
+      }
+
+      function startMusicOnOpen() {
+        if (!weddingMusic) return;
+        weddingMusic.volume = 0.65;
+        weddingMusic.play()
+          .then(() => {
+            updateMusicUI(true);
+            showToast('تم تشغيل أغنية الزفاف');
+          })
+          .catch(() => {
+            // Browser prevented autoplay or audio is still buffering
+            updateMusicUI(false);
+          });
+      }
+
+      musicToggle.addEventListener('click', () => {
+        if (!weddingMusic) return;
+        if (isPlaying && !weddingMusic.paused) {
+          weddingMusic.pause();
+          updateMusicUI(false);
+          showToast('تم إيقاف الموسيقى');
+        } else {
+          weddingMusic.volume = 0.65;
+          weddingMusic.play()
+            .then(() => {
+              updateMusicUI(true);
+              showToast('تم تشغيل الموسيقى');
+            })
+            .catch(() => {
+              updateMusicUI(false);
+              showToast('اضغط مرة أخرى لتشغيل الصوت');
+            });
+        }
+      });
+
+      // Keep UI synced if audio pauses/plays externally
+      weddingMusic.addEventListener('play', () => updateMusicUI(true));
+      weddingMusic.addEventListener('pause', () => updateMusicUI(false));
+
+      /* ---------------------------------------------------
+       * 8. Floating Golden & Lavender Particles Canvas
+       * --------------------------------------------------- */
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const PARTICLE_COUNT = 26;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle() {
+        const colors = [
+          'rgba(223, 194, 120, 0.55)', // Soft gold
+          'rgba(200, 162, 74, 0.38)',  // Gold shimmer
+          'rgba(191, 169, 226, 0.42)', // Lavender petal
+          'rgba(221, 170, 185, 0.38)'  // Blush rose petal
+        ];
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 3.5 + 1.5,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: Math.random() * 0.45 + 0.18,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.018,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+
+      function initParticles() {
+        resizeCanvas();
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push(createParticle());
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.y > height + 10) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        initParticles();
+        animateParticles();
+      };
+    })();
+  </script>
+</body>
+</html>
+```
