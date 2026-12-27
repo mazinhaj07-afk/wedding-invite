@@ -355,7 +355,7 @@
         </h1>
 
         <p class="font-amiri text-ink-700 text-lg sm:text-xl mb-8">
-          الاثنين • 12 يناير • جدة
+          الثلاثاء • 12 يناير • 9:00 مساءً • جدة
         </p>
 
         <div class="flex flex-col items-center gap-4">
@@ -492,7 +492,8 @@
         <!-- Date & Venue -->
         <section class="reveal reveal-delay-3 max-w-md mx-auto mt-8 sm:mt-10 mb-8">
           <p class="font-amiri text-xl sm:text-2xl text-ink-800 leading-[1.95]">
-            وذلك يوم <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">الاثنين الموافق 12 يناير</span>،
+            وذلك يوم <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">الثلاثاء الموافق 12 يناير</span>
+            في تمام <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">الساعة التاسعة مساءً</span>،
             في <span class="font-bold text-ink-900 border-b border-gold-400/60 pb-0.5">قبة الأفراح بمدينة جدة</span>.
           </p>
         </section>
@@ -545,8 +546,8 @@
                 </svg>
               </span>
               <div class="text-right">
-                <p class="text-xs text-ink-600">التاريخ</p>
-                <p class="font-amiri text-lg font-bold text-ink-900">يوم الاثنين • 12 يناير</p>
+                <p class="text-xs text-ink-600">التاريخ والموعد</p>
+                <p class="font-amiri text-lg font-bold text-ink-900">الثلاثاء • 12 يناير • 9:00 مساءً</p>
               </div>
             </div>
 
@@ -700,13 +701,13 @@
       );
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-      // Countdown to next Jan 12 (20:00)
+      // Countdown to next Jan 12 (21:00 / 9:00 PM)
       function getNextWeddingDate() {
         const now = new Date();
         const year = now.getFullYear();
-        let target = new Date(year, 0, 12, 20, 0, 0);
+        let target = new Date(year, 0, 12, 21, 0, 0);
         if (target <= now) {
-          target = new Date(year + 1, 0, 12, 20, 0, 0);
+          target = new Date(year + 1, 0, 12, 21, 0, 0);
         }
         return target;
       }
@@ -738,11 +739,11 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Add to Calendar (.ics)
+      // Add to Calendar (.ics) - 9:00 PM to 11:59 PM (Asia/Riyadh UTC+3 -> 18:00Z to 20:59Z)
       document.getElementById('add-calendar-btn').addEventListener('click', () => {
         const y = weddingDate.getFullYear();
-        const start = `${y}0112T170000Z`;
-        const end = `${y}0112T220000Z`;
+        const start = `${y}0112T180000Z`;
+        const end = `${y}0112T205900Z`;
         const ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
@@ -770,7 +771,7 @@
       document.getElementById('copy-link-btn').addEventListener('click', async () => {
         const shareData = {
           title: 'دعوة زفاف محمد & نهاد',
-          text: 'نتشرف بدعوتكم لحضور حفل زفاف محمد بهاء الدين ونهاد محمد عبدالكريم يوم الاثنين 12 يناير في قبة الأفراح - جدة',
+          text: 'نتشرف بدعوتكم لحضور حفل زفاف محمد بهاء الدين ونهاد محمد عبدالكريم يوم الثلاثاء 12 يناير الساعة 9:00 مساءً في قبة الأفراح - جدة',
           url: window.location.href
         };
         if (navigator.share) {
