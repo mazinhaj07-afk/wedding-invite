@@ -701,13 +701,13 @@
       );
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-      // Countdown to next Jan 12 (21:00 / 9:00 PM)
+      // Countdown to next Jan 12 (20:00 / 8:00 PM)
       function getNextWeddingDate() {
         const now = new Date();
         const year = now.getFullYear();
-        let target = new Date(year, 0, 12, 21, 0, 0);
+        let target = new Date(year, 0, 12, 20, 0, 0);
         if (target <= now) {
-          target = new Date(year + 1, 0, 12, 21, 0, 0);
+          target = new Date(year + 1, 0, 12, 20, 0, 0);
         }
         return target;
       }
